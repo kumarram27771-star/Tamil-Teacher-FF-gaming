@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Fire Solo Tournament Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f12;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: #1a1a22;
+      padding: 26px;
+      border-radius: 16px;
+      border: 1px solid #2e2e3d;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      text-align: center;
+      color: #ff5722;
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 24px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #b0b0c0;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: #88889e;
+    }
+    .steps span {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      border-bottom: 3px solid #2e2e3d;
+    }
+    .steps span.active {
+      color: #ff5722;
+      font-weight: bold;
+      border-bottom-color: #ff5722;
+    }
+    .rules {
+      background: #23232f;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      border-left: 4px solid #ff5722;
+    }
+    .rules ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .qr-box {
+      background: #ffffff;
+      color: #111111;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .qr-name {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .qr-img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .upi-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      background: #f2f2f7;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .copy-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      background: #1a1a22;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #333344; }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #cfcfdc;
+    }
+    input, button, .wa-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+    input {
+      background: #121218;
+      color: #ffffff;
+      border: 1px solid #353548;
+      outline: none;
+    }
+    input:focus { border-color: #ff5722; }
+    button {
+      background: #ff5722;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+    button:hover { background: #e64a19; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #e2e2f0;
+      line-height: 1.45;
+    }
+    .check-row input[type="checkbox"] {
+      width: auto;
+      margin: 2px 0 0;
+      transform: scale(1.2);
+      accent-color: #ff5722;
+      cursor: pointer;
+    }
+    .secondary-btn { background: #2e2e3d; margin-top: 10px; }
+    .secondary-btn:hover { background: #3e3e52; }
+    #step2 { display: none; }
+    .success-box {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      background: #142a1e;
+      border: 1px solid #25D366;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .success-box p { margin: 8px 0; line-height: 1.5; }
+    .wa-btn {
+      display: inline-block;
+      background: #25D366;
+      color: #000000;
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: 14px;
+      transition: background 0.2s;
+    }
+    .wa-btn:hover { background: #1ebe5d; }
+    .note { font-size: 12px; color: #b0b0c0; text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 FF Solo Tournament</h1>
+    <p class="subtitle">Free Fire Solo Match Registration</p>
+
+    <div class="steps">
+      <span id="tab1" class="active">1. Payment</span>
+      <span id="tab2">2. Player Details</span>
+      <span id="tab3">3. WhatsApp Group</span>
+    </div>
+
+    <div class="rules">
+      <strong>முக்கிய விதிகள் (Rules):</strong>
+      <ul>
+        <li>Solo Match மட்டும் (Teaming allowed இல்லை)</li>
+        <li>Hack / Panel பயன்படுத்தினால் உடனே disqualify</li>
+        <li><strong>Room ID &amp; Password</strong> WhatsApp group-ல் வழங்கப்படும்</li>
+      </ul>
+    </div>
+
+    <div id="step1">
+      <div class="qr-box">
+        <div class="qr-name">mikka Miya</div>
+        <img src="1000259680.png" alt="UPI QR Code" class="qr-img" />
+        <div class="upi-row">
+          <span id="upiId">sowmilogesh65@oksbi</span>
+          <button type="button" class="copy-btn" onclick="copyUpi()">Copy</button>
+        </div>
+      </div>
+
+      <label for="utr">Payment Transaction ID / UTR Number (12 இலக்க எண்)</label>
+      <input type="text" id="utr" placeholder="எ.கா: 412345678901" maxlength="20" required />
+
+      <label class="check-row" for="payConfirm">
+        <input type="checkbox" id="payConfirm" />
+        <span>நான் UPI மூலம் கட்டணம் செலுத்திவிட்டேன்; தவறான UTR கொடுத்தால் registration ரத்து செய்யப்படும் என்பதை ஏற்கிறேன்.</span>
+      </label>
+
+      <button type="button" onclick="goToStep2()">Payment Confirm → Next</button>
+      <p id="payErr" class="note" style="color: #ff6b6b;"></p>
+    </div>
+
+    <form id="step2">
+      <label for="playerName">Player Name</label>
+      <input type="text" id="playerName" placeholder="உங்கள் முழு பெயர்" required />
+
+      <label for="ign">Gaming Name (IGN)</label>
+      <input type="text" id="ign" placeholder="உங்கள் FF Gaming பெயர்" required />
+
+      <label for="uid">FF UID</label>
+      <input type="number" id="uid" placeholder="எ.கா: 123456789" required />
+
+      <button type="submit">Register &amp; Get Group Link</button>
+      <button type="button" class="secondary-btn" onclick="backToStep1()">← Back to Payment</button>
+    </form>
+
+    <div class="success-box" id="successBox">
+      <p id="msg" style="font-weight: bold; color: #7dffb3;"></p>
+      <p id="details" style="font-size: 13px; color: #e2e2e2;"></p>
+      <p style="font-size: 13px; color: #d6d6d6;">
+        Room ID &amp; Password பெற கீழே உள்ள WhatsApp group-ல் இணைந்து கொள்ளவும்:
+      </p>
+      <a class="wa-btn" href="https://chat.whatsapp.com/K94iGCr1nFuDaA5mIQ2OCj?s=sh&p=a&iam=2" target="_blank" rel="noopener">
+        Join WhatsApp Group
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_WEB_APP_URL = "";
+
+    let paymentConfirmed = false;
+
+    function copyUpi() {
+      const upi = document.getElementById("upiId").textContent;
+      navigator.clipboard.writeText(upi).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy", 1500);
+      });
+    }
+
+    function goToStep2() {
+      const utr = document.getElementById("utr").value.trim();
+      const checked = document.getElementById("payConfirm").checked;
+      const err = document.getElementById("payErr");
+
+      if (!/^[A-Za-z0-9]{8,20}$/.test(utr)) {
+        err.textContent = "சரியான Payment Transaction ID / UTR Number (குறைந்தது 8 எழுத்து/எண்) உள்ளிடவும்.";
+        paymentConfirmed = false;
+        return;
+      }
+      if (!checked) {
+        err.textContent = "அடுத்த பக்கத்திற்குச் செல்ல Payment Confirm checkbox-ஐ tick செய்யவும்.";
+        paymentConfirmed = false;
+        return;
+      }
+
+      paymentConfirmed = true;
+      err.textContent = "";
+      document.getElementById("step1").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+      document.getElementById("tab1").classList.remove("active");
+      document.getElementById("tab2").classList.add("active");
+    }
+
+    function backToStep1() {
+      paymentConfirmed = false;
+      document.getElementById("step2").style.display = "none";
+      document.getElementById("step1").style.display = "block";
+      document.getElementById("tab2").classList.remove("active");
+      document.getElementById("tab1").classList.add("active");
+    }
+
+    document.getElementById("step2").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!paymentConfirmed) {
+        backToStep1();
+        document.getElementById("payErr").textContent = "முதலில் Payment-ஐ confirm செய்யவும்.";
+        return;
+      }
+
+      const playerName = document.getElementById("playerName").value.trim();
+      const ign = document.getElementById("ign").value.trim();
+      const uid = document.getElementById("uid").value.trim();
+      const utr = document.getElementById("utr").value.trim();
+
+      if (SHEET_WEB_APP_URL) {
+        try {
+          await fetch(SHEET_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ utr, playerName, ign, uid })
+          });
+        } catch (err) {}
+      }
+
+      document.getElementById("msg").textContent = "✅ Registration வெற்றிகரமாக முடிந்தது!";
+      document.getElementById("details").innerHTML =
+        `Player: <strong>${playerName}</strong><br>IGN: <strong>${ign}</strong> | UID: <strong>${uid}</strong><br>UTR: <strong>${utr}</strong>`;
+
+      document.getElementById("step2").style.display = "none";
+      document.getElementById("successBox").style.display = "block";
+      document.getElementById("tab2").classList.remove("active");
+      document.getElementById("tab3").classList.add("active");
+    });
+  </script>
+</body>
+</html>
